@@ -27,6 +27,12 @@
     "maxQuestionsPerBlock": 5,
     "maxAnswerRetries": 3
   },
+  "output": {
+    "userFacing": "simple-ptbr",
+    "card": "technical-direct",
+    "audience": "ai-agents",
+    "avoidHumanReproductionSteps": true
+  },
   "defaults": {
     "status": "To Do",
     "ambiente": "Nao informado"

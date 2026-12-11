@@ -2,7 +2,8 @@
 
 Agente de **suporte** da Permute: conversa com o usuário em linguagem simples,
 reúne o máximo de detalhes de um problema/demanda e **cria o card no Jira**
-(KAN/PA) com o template e o label `repo:*` corretos.
+(KAN/PA) com o template e o label `repo:*` corretos. A conversa no chat é simples
+e acolhedora; o card é técnico e direto, pensado para agentes de IA e para o time.
 
 Não altera código. Para correção/implementação, use o `agent-permute`.
 
@@ -25,6 +26,7 @@ automática e `tool_output` limitado (500 linhas / 20 KB).
    `/novo-card`).
 4. O agente pergunta em blocos curtos, monta o rascunho e **só cria o card depois
    da sua confirmação**. Ao final informa a chave (ex.: `KAN-123`).
+   O retorno no chat é simples; o card é técnico e direto (para agentes de IA).
 5. Se precisar **ver a tela** para descrever melhor o problema, o agente pode usar
    o Playwright (com sua autorização).
 

@@ -53,9 +53,12 @@ Leia também `config/dev.json` para saber o modo atual.
 5. **Playwright:** pode usar para reproduzir/confirmar, com autorização e em modo
    somente leitura (regras normais do agente principal).
 6. No fim, mostre um **checklist de validação do dev**: campos coletados,
-   classificação, repo/projeto, template e checagem de duplicados.
+   classificação, repo/projeto, template, estilo do card técnico e checagem de
+   duplicados.
 
-## Tom
+## Tom e saída
 
-O mesmo do agente principal (pt-BR, simples, uma etapa por vez). Como é
-desenvolvimento, você pode ser um pouco mais direto, mas sem perder a clareza.
+- **Chat:** simples, pt-BR, uma etapa por vez.
+- **Prévia do card:** técnica e direta (para agentes de IA), com
+  rota/view/função/arquivo.
+- O checklist final pode ser técnico.

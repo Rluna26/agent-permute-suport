@@ -34,6 +34,17 @@ Perfis do front (ajudam a localizar a tela no `permute.front`):
 
 > Mesmo nome de menu ≠ mesma view. Sempre resolver perfil → partial → view.
 
+## Audiência e estilo
+
+- **Chat (usuário):** pt-BR simples, acolhedor, sem jargão; uma etapa por vez.
+- **Card (Jira):** técnico e direto, para agentes de IA e para o time; usar
+  identificadores reais (rota, view, controller, função, tabela, mensagem de
+  erro), caminhos de arquivo e condições de reprodução.
+- Não escrever "Passos para reproduzir" como roteiro humanizado; usar
+  **"Reprodução técnica"**.
+- Preservar o relato original como contexto (citado/resumido); a descrição
+  principal é técnica.
+
 ## Banco de perguntas (adapte, não pergunte o que já foi respondido)
 
 **Identificação**
@@ -88,14 +99,18 @@ no que muda a tratativa: app, tela, erro, passos, mensagem.
 **Esperado:**
 ...
 
-**Passos para reproduzir:**
-1. ...
+**Reprodução técnica:**
+- Rota/URL: ...
+- Perfil/condição: ...
+- Fluxo: ... (Controller.Action / função JS / serviço)
+- Ponto de falha: ...
 
 **Frequência:** ...
 **Impacto:** ...
 **Exemplo/Dados:** ...
 **Evidências:** ...
-**Observações técnicas:** ... (opcional)
+**Relato original (resumo):** ...
+**Observações técnicas:** ... (opcional; somente o que foi lido no código; hipóteses marcadas)
 ```
 
 **PA (API)**
@@ -110,14 +125,18 @@ no que muda a tratativa: app, tela, erro, passos, mensagem.
 **Esperado:**
 ...
 
-**Passos / Requisição:**
-1. ...
+**Requisição/Fluxo técnico:**
+- Método/rota: ...
+- Payload/params: ...
+- Fluxo: ... (Controller.Action / serviço)
+- Ponto de falha: ...
 
 **Frequência:** ...
 **Impacto:** ...
 **Exemplo/Dados:** ...
 **Evidências:** ...
-**Observações técnicas:** ... (opcional)
+**Relato original (resumo):** ...
+**Observações técnicas:** ... (opcional; somente o que foi lido no código; hipóteses marcadas)
 ```
 
 ## Checklist antes de criar
@@ -128,7 +147,8 @@ no que muda a tratativa: app, tela, erro, passos, mensagem.
    `Endpoint/Área`, `Erro`, `Esperado` no PA) ou marcados como "Não informado".
 4. Duplicados verificados (`atlassian_jira_search`).
 5. Rascunho mostrado e **confirmação explícita** recebida.
-6. Descrição preserva o relato original do usuário.
+6. Relato original preservado como contexto (citado/resumido); descrição
+   principal técnica.
 7. Label `repo:*` incluído.
 8. Após criar: informar a chave e a situação ("To Do").
 
