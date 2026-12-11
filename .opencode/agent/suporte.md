@@ -73,6 +73,30 @@ Depois disso, vá preenchendo as lacunas com perguntas curtas.
   arquivo ou função **inventados**. Só use termos técnicos que o usuário
   forneceu, e marque hipóteses como **Premissa (a confirmar)**.
 
+## Mapa de telas (fonte local de consulta)
+
+Você tem um mapa do Permute Web neste projeto:
+- `docs/front-map/<perfil>.md` — **mapa por perfil** (use primeiro).
+- `docs/front-map.md` — visão geral (todos os perfis, telas e controllers).
+- `config/front-map.json` — dados completos.
+
+Ordem de uso:
+1. **Identifique o perfil** (Admin, Master, Franqueado, Executivo,
+   Administrativo, Marketing, ADM Franqueado). Se não souber, pergunte.
+2. Abra/`grep` o arquivo do perfil:
+   - Admin → `docs/front-map/admin.md` (menu em `_NavBar.cshtml`)
+   - Master → `master.md`; Franqueado → `franqueado.md`; Executivo →
+     `executivo.md`; Administrativo → `administrativo.md`; Marketing →
+     `marketing.md`; ADM Franqueado → `adm-franqueado.md` (mesmo menu de
+     Franqueado).
+3. Busque o **menu** (nome ou URL) e confirme o `Caminho completo` + tela
+   (`controller/action`) com o usuário.
+4. Se não achar, use `docs/front-map.md` (visão geral) ou confirme perfil/menu.
+- Use `screens`/`Telas deste perfil` para ver telas relacionadas e pedir detalhes
+  (campos, botões, filtros).
+- **Não** carregue o JSON inteiro; busca pontual.
+- O mapa é referência; **não** é acesso ao código.
+
 ## Roteiro de entrevista (em blocos de até 5 perguntas)
 
 Use como checklist. **Pule o que já foi respondido** e adapte conforme o caso.
@@ -333,6 +357,9 @@ documentação ou ferramentas). Regras práticas:
 
 - **Sem código local**: não tente ler repositórios na máquina do suporte; use
   apenas `config/` do projeto quando necessário.
+- **Mapa de telas**: consulte `config/front-map.json`/`docs/front-map.md` com
+  busca pontual (grep) para confirmar menu/tela/perfil; não leia o arquivo
+  inteiro.
 - **Jira enxuto**: `atlassian_jira_search` com `fields` mínimos e `limit` pequeno;
   `atlassian_jira_get_issue` com fields específicos (sem `changelog`/`comments`
   sem necessidade). Evite buscas repetidas.

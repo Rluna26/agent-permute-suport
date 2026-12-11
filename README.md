@@ -61,6 +61,29 @@ Comportamento (definido em `config/dev.json`):
 - As ferramentas de escrita do Jira ficam **bloqueadas por permissão** no agente
   dev (mesmo que algo dê errado, não escreve em produção).
 
+## Mapa de telas (Permute Web)
+
+O agente usa o mapa **por perfil** para confirmar **perfil → menu → tela**
+(controller/action/view) antes de perguntar/classificar:
+
+- `docs/front-map/<perfil>.md` — por perfil (`admin`, `master`, `franqueado`,
+  `executivo`, `administrativo`, `marketing`, `adm-franqueado`).
+- `docs/front-map.md` — visão geral (todos os perfis + telas/controllers).
+- `config/front-map.json` — dados completos (machine-readable).
+
+Fluxo: identifique o perfil → abra/grep o arquivo do perfil pelo menu → confirme o
+caminho completo com o usuário. O mapa é uma referência local — não é acesso ao
+código.
+
+Para (re)gerar (na máquina de dev que tem o `permute.front`):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\refresh-front-map.ps1
+# ou: -Repo C:\caminho\do\permute.front
+```
+
+Saída: `config/front-map.json`, `docs/front-map.md` e `docs/front-map/<perfil>.md`.
+
 ## Pré-requisitos
 
 - **OpenCode Desktop** instalado.
@@ -94,6 +117,10 @@ opencode.json             config do opencode (agente suporte + MCPs do projeto)
 config/repos.json         mapa dos 5 repositorios (paths, Jira, stack)
 config/jira.json          projetos, tipos de issue, URL padrao do Jira
 config/dev.json           regras do modo desenvolvimento (dry-run/sandbox)
+config/front-map.json     mapa de menus/telas do Permute Web (gerado)
+docs/front-map.md         visao geral do mapa do front
+docs/front-map/           mapa por perfil (admin.md, master.md, ...)
+scripts/refresh-front-map.ps1  regenera o mapa a partir do permute.front
 scripts/config-jira.ps1   configura/valida o acesso ao Jira (grava .opencode/secrets/)
 scripts/abrir-suporte.ps1 abre o opencode CLI com o projeto (opcional)
 .opencode/agent/suporte.md      agente principal (entrevista guiada)

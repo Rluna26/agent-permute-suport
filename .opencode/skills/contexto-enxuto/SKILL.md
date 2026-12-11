@@ -23,6 +23,8 @@ qualidade. Contexto grande = mais custo, mais lentidão e mais erro.
   **não existem** na máquina do suporte.
 - Leia apenas arquivos de configuração deste projeto (`config/`, `opencode.json`)
   quando realmente precisar (ex.: roteamento/labels).
+- Use `docs/front-map.md` / `config/front-map.json` com **grep** para confirmar
+  menu/tela/perfil; não leia o arquivo inteiro.
 - Toda a informação do card vem do **usuário**; se faltar, pergunte.
 - Não cite caminhos de arquivo/controller/função que você não recebeu do usuário.
 

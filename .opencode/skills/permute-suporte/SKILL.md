@@ -23,17 +23,41 @@ suporte **não há código dos repositórios**: use o mapa só para rotear
 
 Perfis do front (ajudam a localizar a tela no `permute.front`):
 
-| Perfil | `hierarchieId` | Partial de menu |
-|---|---|---|
-| Admin | 1 | `_NavBar` |
-| Master | 2 | `nav/_master` |
-| Franqueado | 3 | `nav/_franchese` |
-| Executivo | 4 | `nav/_executive` |
-| Administrativo | 7 | `nav/_administrator` |
-| Marketing | 8 | `nav/_marketing` |
-| ADM Franqueado | 9 | `nav/_franchese` (compartilhado) |
+| Perfil | `hierarchieId` | Partial de menu | Consulta (perfil) |
+|---|---|---|---|
+| Admin | 1 | `_NavBar` | `docs/front-map/admin.md` |
+| Master | 2 | `nav/_master` | `docs/front-map/master.md` |
+| Franqueado | 3 | `nav/_franchese` | `docs/front-map/franqueado.md` |
+| Executivo | 4 | `nav/_executive` | `docs/front-map/executivo.md` |
+| Administrativo | 7 | `nav/_administrator` | `docs/front-map/administrativo.md` |
+| Marketing | 8 | `nav/_marketing` | `docs/front-map/marketing.md` |
+| ADM Franqueado | 9 | `nav/_franchese` (compartilhado) | `docs/front-map/adm-franqueado.md` |
 
 > Mesmo nome de menu ≠ mesma view. Sempre resolver perfil → partial → view.
+
+## Mapa de telas do front (fonte local)
+
+Arquivos no projeto de suporte (gerados do `permute.front`):
+- `docs/front-map/<perfil>.md` — **por perfil** (use este primeiro).
+- `docs/front-map.md` — visão geral (todos os perfis + telas/controllers).
+- `config/front-map.json` — machine-readable (`profiles`, `controllers`,
+  `screens`).
+- `scripts/refresh-front-map.ps1` — regenera o mapa (na máquina de dev).
+
+Origem de cada menu: **Admin** em `Views/Shared/_NavBar.cshtml`; os demais em
+`Views/Shared/nav/*.cshtml`; **ADM Franqueado** compartilha `_franchese.cshtml`
+com Franqueado.
+
+Como consultar (nesta ordem):
+1. Identifique o **perfil** do usuário (pergunte se não souber).
+2. Abra/`grep` o arquivo do perfil na tabela acima pelo **nome do menu** ou URL.
+3. Use o `Caminho completo` + `controller/action` para **confirmar** com o
+   usuário (ex.: "É em Relatórios > Contratos?").
+4. Se não achar, use `docs/front-map.md` (visão geral) ou confirme perfil/menu.
+- **Não** carregue o JSON inteiro: faça busca pontual e leia só o trecho.
+- O mapa é referência local (não é código).
+- Para atualizar: `scripts/refresh-front-map.ps1` (na máquina de dev com o
+  `permute.front`).
 
 ## Audiência e estilo
 

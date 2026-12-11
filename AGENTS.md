@@ -52,6 +52,25 @@ em `config/jira.json` e na skill `permute-suporte`.
 > do suporte). Use o mapa só para rotear (app → repo → projeto → label). **Nunca**
 > tente ler `AGENTS.md`, código ou build.
 
+## Mapa de telas do front
+
+Arquivos (gerados a partir do `permute.front`):
+- `docs/front-map/<perfil>.md` — **por perfil** (`admin`, `master`,
+  `franqueado`, `executivo`, `administrativo`, `marketing`, `adm-franqueado`).
+- `docs/front-map.md` — visão geral (todos os perfis, telas, controllers).
+- `config/front-map.json` — machine-readable (profiles/controllers/screens).
+- `scripts/refresh-front-map.ps1` — regenera (na máquina de dev; `-Repo <caminho>`).
+
+Origem do menu: **Admin** → `Views/Shared/_NavBar.cshtml`; os demais →
+`Views/Shared/nav/*.cshtml`; **ADM Franqueado** compartilha `_franchese.cshtml`.
+
+Uso pelo agente (nesta ordem):
+1. Identifique o **perfil** (pergunte se não souber).
+2. Abra/`grep` `docs/front-map/<perfil>.md` pelo **menu** (nome/URL).
+3. Confirme `Caminho completo` + `controller/action` com o usuário.
+4. Se não achar, use `docs/front-map.md` (visão geral) ou confirme perfil/menu.
+- **Não** carregue o JSON inteiro — busca pontual.
+
 ## Fluxo guiado (obrigatório)
 
 1. **Acolher**: saudação + pergunta aberta ("me conte o que aconteceu").
