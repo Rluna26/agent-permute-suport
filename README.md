@@ -34,6 +34,27 @@ automática e `tool_output` limitado (500 linhas / 20 KB).
 >
 > Para trocar de conta/credencial, repita o passo 1 e reabra o projeto no Desktop.
 
+## Desenvolvimento / teste local (dev)
+
+Para testar o fluxo **sem criar cards reais no Jira**:
+
+- **OpenCode Desktop:** selecione o agente **`suporte-dev`** (ou use
+  `/novo-card-dev`).
+- **CLI:** duplo clique em `Abrir-Suporte-Dev.cmd` (ou
+  `scripts/abrir-suporte.ps1 -Agent suporte-dev`).
+
+Comportamento (definido em `config/dev.json`):
+- `dryRun: true` (padrão): **não cria/altera/comenta** nada; ao final mostra a
+  **"Prévia do card (DEV)"** com o payload que seria enviado ao Jira.
+- Nunca cria em `KAN`/`PA` no modo dev.
+- Leitura no Jira (`search`/`get`) é permitida para testar a checagem de
+  duplicados.
+- **Sandbox opcional:** preencha `testProject` (ex.: projeto de teste) e mude
+  `dryRun` para `false`; então ele cria **somente** nesse projeto, com o prefixo
+  `[TESTE] ` e os labels `teste`/`dev`.
+- As ferramentas de escrita do Jira ficam **bloqueadas por permissão** no agente
+  dev (mesmo que algo dê errado, não escreve em produção).
+
 ## Pré-requisitos
 
 - **OpenCode Desktop** instalado.
@@ -60,15 +81,19 @@ O script valida as credenciais contra o Jira e grava três arquivos em
 
 ```text
 Configurar-Jira.cmd       configurar/reconfigurar o Jira (duplo clique)
+Abrir-Suporte-Dev.cmd     abrir em modo desenvolvimento (dry-run) via CLI
 Abrir-Suporte.cmd         opcional: abrir via opencode CLI (se existir)
 AGENTS.md                 manual operacional do agente
 opencode.json             config do opencode (agente suporte + MCPs do projeto)
 config/repos.json         mapa dos 5 repositorios (paths, Jira, stack)
 config/jira.json          projetos, tipos de issue, URL padrao do Jira
+config/dev.json           regras do modo desenvolvimento (dry-run/sandbox)
 scripts/config-jira.ps1   configura/valida o acesso ao Jira (grava .opencode/secrets/)
 scripts/abrir-suporte.ps1 abre o opencode CLI com o projeto (opcional)
 .opencode/agent/suporte.md      agente principal (entrevista guiada)
+.opencode/agent/suporte-dev.md  agente de desenvolvimento (dry-run)
 .opencode/command/novo-card.md        /novo-card
+.opencode/command/novo-card-dev.md    /novo-card-dev
 .opencode/command/configurar-jira.md  /configurar-jira
 .opencode/skills/permute-suporte/SKILL.md  base de conhecimento
 .opencode/skills/contexto-enxuto/SKILL.md  economia de tokens/contexto

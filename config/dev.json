@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "dryRun": true,
+  "testProject": null,
+  "summaryPrefix": "[TESTE] ",
+  "labels": ["teste", "dev"],
+  "notes": "Modo desenvolvimento: nunca cria/altera cards em KAN/PA. Com dryRun=true apenas mostra a previa do card. Com dryRun=false e testProject definido, cria SOMENTE nesse projeto de teste."
+}

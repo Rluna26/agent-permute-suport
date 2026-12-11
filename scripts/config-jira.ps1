@@ -33,7 +33,9 @@ function Get-DefaultJiraUrl {
 
 function Read-Secret([string]$path) {
     if (-not (Test-Path -LiteralPath $path)) { return $null }
-    return (Get-Content -LiteralPath $path -Raw -Encoding UTF8).Trim()
+    $raw = Get-Content -LiteralPath $path -Raw -Encoding UTF8
+    if ($null -eq $raw) { return '' }
+    return $raw.Trim()
 }
 
 function Write-Secret([string]$path, [string]$value) {

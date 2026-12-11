@@ -1,5 +1,6 @@
 [CmdletBinding()]
 param(
+    [string]$Agent,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$Rest
 )
@@ -11,7 +12,9 @@ Set-Location -LiteralPath $root
 
 function Read-Secret([string]$path) {
     if (-not (Test-Path -LiteralPath $path)) { return $null }
-    return (Get-Content -LiteralPath $path -Raw -Encoding UTF8).Trim()
+    $raw = Get-Content -LiteralPath $path -Raw -Encoding UTF8
+    if ($null -eq $raw) { return '' }
+    return $raw.Trim()
 }
 
 $opencode = Get-Command opencode -ErrorAction SilentlyContinue
@@ -53,9 +56,13 @@ if (-not (Get-Command uvx -ErrorAction SilentlyContinue)) {
     Write-Host ""
 }
 
+$launchArgs = @()
+if ($Agent) { $launchArgs += @('--agent', $Agent) }
+if ($Rest) { $launchArgs += $Rest }
+
 Push-Location -LiteralPath $root
 try {
-    & $opencode.Source @Rest
+    & $opencode.Source @launchArgs
     $code = $LASTEXITCODE
 }
 finally {

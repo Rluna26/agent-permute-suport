@@ -152,7 +152,26 @@ commitar/entregar o token.
 - `Abrir-Suporte.cmd` — opcional (abre via CLI, se o `opencode` CLI existir); o
   uso normal é abrir a pasta no **OpenCode Desktop**.
 - `/novo-card [relato]` — inicia o fluxo guiado de abertura de card.
+- `/novo-card-dev [relato]` — fluxo guiado em modo dev (dry-run, não cria card).
 - `/configurar-jira` — confere/orienta a configuração do acesso ao Jira.
+
+## Modo desenvolvimento (dev)
+
+Para testar o fluxo **sem efeitos colaterais** no Jira (uso local/desenvolvimento):
+
+- Agente **`suporte-dev`** (`mode: primary`) + comando `/novo-card-dev`; ou
+  launcher `Abrir-Suporte-Dev.cmd` (CLI, `-Agent suporte-dev`).
+- Regras em `config/dev.json`:
+  - `dryRun: true` (padrão) → **não cria/atualiza/comenta/transiciona**; mostra a
+    "Prévia do card (DEV)" com o payload que seria enviado.
+  - **Nunca** cria em `KAN`/`PA` no modo dev.
+  - Leitura no Jira (`search`/`get`) permitida para testar duplicados.
+  - Sandbox: `testProject` preenchido + `dryRun: false` → cria **só** nesse
+    projeto, com `summaryPrefix` e labels `teste`/`dev`.
+- As ferramentas de escrita do Jira estão **bloqueadas por permissão** no agente
+  dev, como proteção extra.
+- O agente dev lê `.opencode/agent/suporte.md` e reaproveita o fluxo/tom do
+  agente principal.
 
 ## Skills
 
