@@ -30,7 +30,7 @@ testar o fluxo localmente **sem efeitos colaterais no Jira**.
 ## Base
 
 Leia `.opencode/agent/suporte.md` e siga o **mesmo fluxo** (acolhimento,
-entrevista em blocos, classificação, investigação read-only, checagem de
+entrevista em blocos, classificação, extração de detalhes sem código, checagem de
 duplicados, prévia e confirmação), com as regras de desenvolvimento abaixo.
 
 Leia também `config/dev.json` para saber o modo atual.

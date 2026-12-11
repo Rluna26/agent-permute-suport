@@ -1,5 +1,9 @@
 {
   "root": "C:\\Users\\rluna\\develop",
+  "support": {
+    "codeAccess": false,
+    "note": "Na maquina do suporte os repositorios NAO existem. Use este mapa apenas para rotear (app -> repo -> projeto Jira -> label). Nao tente ler codigo/AGENTS.md/build."
+  },
   "jira": {
     "projects": ["KAN", "PA"],
     "labelPrefix": "repo:",
@@ -16,11 +20,7 @@
       "jiraProject": "KAN",
       "issuePrefix": "KAN",
       "stack": "ASP.NET Core 6 MVC (Razor, Bootstrap 5, pt-BR)",
-      "conventions": "AGENTS.md",
-      "build": "dotnet build WebFront.Permute.sln",
-      "workdir": "C:\\Users\\rluna\\develop\\permute.front",
-      "agentSkills": ["frontend-repo-conventions", "bs4-to-bs5-migration"],
-      "notes": "Perfis/menus: resolver perfil -> partial -> view no AGENTS.md do repo. Um mesmo nome de menu pode apontar para views diferentes conforme o perfil."
+      "notes": "Telas administrativas do ERP. Perfis: Admin, Master, Franqueado, Executivo, Administrativo, Marketing, ADM Franqueado. Um mesmo nome de menu pode variar por perfil - peca o caminho do menu e o perfil ao usuario."
     },
     "permute.api": {
       "nome": "Permute API",
@@ -28,13 +28,8 @@
       "path": "C:\\Users\\rluna\\develop\\permute.api",
       "jiraProject": "PA",
       "issuePrefix": "PA",
-      "stack": ".NET 8 ASP.NET Core Web API (EF Core, Redis, RabbitMQ, Azure Service Bus; testes xUnit/Moq/InMemory)",
-      "conventions": "AGENTS.md",
-      "build": "dotnet build WebAPI.Permute.sln",
-      "test": "dotnet test WebAPI.Permute.sln",
-      "workdir": "C:\\Users\\rluna\\develop\\permute.api",
-      "agentSkills": [],
-      "notes": "Ler docs/SECURITY_ANALYSIS.md antes de tocar auth/JWT/CORS/logging/erros/secrets. Rota nao determina arquivo (prefixos variam) - localizar lendo o codigo."
+      "stack": ".NET 8 ASP.NET Core Web API (EF Core, Redis, RabbitMQ, Azure Service Bus)",
+      "notes": "API/backend. Rota nao determina arquivo. Sem codigo local: peca ao usuario a operacao, endpoint/rota (se souber), payload, resposta/status e horario."
     },
     "Permute.Functions": {
       "nome": "Permute Functions",
@@ -43,12 +38,7 @@
       "jiraProject": "KAN",
       "issuePrefix": "KAN",
       "stack": ".NET 8 Azure Functions (isolated worker, Refit, Polly, Application Insights)",
-      "conventions": "AGENTS.md",
-      "build": "dotnet build Permute.Functions.sln",
-      "test": "dotnet test",
-      "workdir": "C:\\Users\\rluna\\develop\\Permute.Functions",
-      "agentSkills": [],
-      "notes": "Rotinas/integracoes assincronas. Build+teste sao o gate de verificacao."
+      "notes": "Rotinas/integracoes assincronas. Peca horario, lote/registro de exemplo e mensagem de erro."
     },
     "Affiliate.Permute": {
       "nome": "Permute Affiliate (Portal do Afiliado)",
@@ -56,12 +46,8 @@
       "path": "C:\\Users\\rluna\\develop\\Affiliate.Permute",
       "jiraProject": "KAN",
       "issuePrefix": "KAN",
-      "stack": ".NET 10 Blazor Server + MudBlazor v9 (Cookie auth, Flurl v3)",
-      "conventions": "AGENTS.md",
-      "build": "dotnet build src/Permute.Affiliate.csproj",
-      "workdir": "C:\\Users\\rluna\\develop\\Affiliate.Permute",
-      "agentSkills": [],
-      "notes": "Portal do afiliado. Sem projeto de teste ainda."
+      "stack": ".NET 10 Blazor Server + MudBlazor v9",
+      "notes": "Portal do Afiliado. Peca a tela/menu, o perfil e o passo a passo."
     },
     "permute.config": {
       "nome": "Permute Config (infra)",
@@ -69,12 +55,8 @@
       "path": "C:\\Users\\rluna\\develop\\permute.config",
       "jiraProject": "KAN",
       "issuePrefix": "KAN",
-      "stack": "Infra: docker-compose + nginx + SSL (sem codigo de aplicacao/.sln)",
-      "conventions": null,
-      "build": "docker compose -f docker-compose.yaml config",
-      "workdir": "C:\\Users\\rluna\\develop\\permute.config",
-      "agentSkills": [],
-      "notes": "Somente infra. Nunca alterar/versionar segredos em ssl/."
+      "stack": "Infra: docker-compose + nginx + SSL",
+      "notes": "Infraestrutura. Peca o servico/ambiente afetado e a mensagem/impacto. Nunca pedir/registrar segredos em ssl/."
     }
   }
 }

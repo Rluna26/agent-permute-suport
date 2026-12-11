@@ -17,8 +17,9 @@ Fonte da verdade machine-readable: `config/repos.json` e `config/jira.json`.
 | Infraestrutura (docker/nginx/SSL) | `permute.config` | `repo:config` | `KAN` | docker-compose + nginx |
 | API / backend / integração de dados | `permute.api` | `repo:api` | `PA` | .NET 8 Web API |
 
-Caminhos absolutos no `config/repos.json`. Leia o `AGENTS.md` do repo-alvo antes
-de investigar.
+Caminhos absolutos no `config/repos.json` são **referência**. Na máquina do
+suporte **não há código dos repositórios**: use o mapa só para rotear
+(app → repo → projeto → label). **Nunca** tente ler `AGENTS.md`, código ou build.
 
 Perfis do front (ajudam a localizar a tela no `permute.front`):
 
@@ -37,13 +38,13 @@ Perfis do front (ajudam a localizar a tela no `permute.front`):
 ## Audiência e estilo
 
 - **Chat (usuário):** pt-BR simples, acolhedor, sem jargão; uma etapa por vez.
-- **Card (Jira):** técnico e direto, para agentes de IA e para o time; usar
-  identificadores reais (rota, view, controller, função, tabela, mensagem de
-  erro), caminhos de arquivo e condições de reprodução.
-- Não escrever "Passos para reproduzir" como roteiro humanizado; usar
-  **"Reprodução técnica"**.
-- Preservar o relato original como contexto (citado/resumido); a descrição
-  principal é técnica.
+- **Card (Jira):** técnico e direto, usando **os dados que o usuário forneceu**
+  (tela/URL, perfil, passos, mensagem exata, dados de exemplo, horário, browser).
+- **Não invente** rota/controller/view/arquivo/função: sem código local, descreva
+  o comportamento observado.
+- Usar **"Reprodução (informada pelo usuário)"**, com passos concretos.
+- Preservar o relato original como contexto (citado/resumido).
+- O que faltar vira "Não informado".
 
 ## Banco de perguntas (adapte, não pergunte o que já foi respondido)
 
@@ -66,6 +67,14 @@ Perfis do front (ajudam a localizar a tela no `permute.front`):
 - Exemplo concreto (contrato, ID, cliente, data) — sem dados sensíveis.
 - Mudou algo recentemente (atualização, cadastro, permissão)?
 - Tem print/planilha/vídeo?
+
+**Detalhes técnicos (quando souber)**
+- URL da tela (barra de endereço), sem dados sensíveis.
+- Nome exato do botão/campo/aba.
+- Valores informados/selecionados (tipo, status, data, filtro).
+- Navegador/dispositivo.
+- Horário e se consegue reproduzir.
+- API: operação, método/rota, payload, resposta/status, correlation/timestamp.
 
 Se o usuário não souber, registre "Não informado" e siga. Insista com gentileza
 no que muda a tratativa: app, tela, erro, passos, mensagem.
@@ -91,6 +100,7 @@ no que muda a tratativa: app, tela, erro, passos, mensagem.
 ```markdown
 **Perfil:** ...
 **Menu/Tela:** ...
+**URL (se informada):** ...
 **Ambiente:** ...
 
 **Erro / Demanda:**
@@ -99,18 +109,19 @@ no que muda a tratativa: app, tela, erro, passos, mensagem.
 **Esperado:**
 ...
 
-**Reprodução técnica:**
-- Rota/URL: ...
-- Perfil/condição: ...
-- Fluxo: ... (Controller.Action / função JS / serviço)
-- Ponto de falha: ...
+**Reprodução (informada pelo usuário):**
+1. ...
+
+- **Onde falha:** ...
+- **Mensagem de erro:** ... (texto exato, se houver)
+- **Navegador/Dispositivo:** ... (se informado)
 
 **Frequência:** ...
 **Impacto:** ...
 **Exemplo/Dados:** ...
 **Evidências:** ...
 **Relato original (resumo):** ...
-**Observações técnicas:** ... (opcional; somente o que foi lido no código; hipóteses marcadas)
+**Observações:** ... (opcional; somente o que o usuário informou; hipóteses marcadas como "Premissa")
 ```
 
 **PA (API)**
@@ -125,32 +136,35 @@ no que muda a tratativa: app, tela, erro, passos, mensagem.
 **Esperado:**
 ...
 
-**Requisição/Fluxo técnico:**
-- Método/rota: ...
-- Payload/params: ...
-- Fluxo: ... (Controller.Action / serviço)
-- Ponto de falha: ...
+**Requisição/Fluxo (informado pelo usuário):**
+- **Operação/ação:** ...
+- **Método/rota:** ... (se souber)
+- **Payload/params:** ... (se souber)
+- **Resposta/status:** ... (se souber)
+- **Correlation/timestamp:** ... (se souber)
+- **Ponto de falha:** ...
 
 **Frequência:** ...
 **Impacto:** ...
 **Exemplo/Dados:** ...
 **Evidências:** ...
 **Relato original (resumo):** ...
-**Observações técnicas:** ... (opcional; somente o que foi lido no código; hipóteses marcadas)
+**Observações:** ... (opcional; somente o que o usuário informou; hipóteses marcadas como "Premissa")
 ```
 
 ## Checklist antes de criar
 
-1. Aplicativo/serviço identificado → repo e projeto corretos.
-2. Tipo definido (`Bug`/`Task`).
-3. Campos mínimos preenchidos (`Perfil`, `Menu`, `Erro`, `Esperado` no KAN;
-   `Endpoint/Área`, `Erro`, `Esperado` no PA) ou marcados como "Não informado".
-4. Duplicados verificados (`atlassian_jira_search`).
-5. Rascunho mostrado e **confirmação explícita** recebida.
-6. Relato original preservado como contexto (citado/resumido); descrição
-   principal técnica.
-7. Label `repo:*` incluído.
-8. Após criar: informar a chave e a situação ("To Do").
+1. **Sem código local:** não tente acessar repositórios (`C:\Users\rluna\develop`).
+2. Aplicativo/serviço identificado → repo e projeto corretos.
+3. Tipo definido (`Bug`/`Task`).
+4. Campos essenciais preenchidos (`Perfil`, `Menu`, `Erro`, `Esperado` no KAN;
+   `Endpoint/Área`, `Erro`, `Esperado` no PA) ou "Não informado".
+5. Passos, mensagem de erro e exemplo concreto coletados (ou "Não informado").
+6. Duplicados verificados (`atlassian_jira_search`).
+7. Rascunho mostrado e **confirmação explícita** recebida.
+8. Relato original preservado; descrição técnica baseada **só** no que foi informado.
+9. Label `repo:*` incluído.
+10. Após criar: informar a chave e a situação ("To Do").
 
 ## Configuração do Jira
 

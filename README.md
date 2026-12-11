@@ -30,6 +30,10 @@ automática e `tool_output` limitado (500 linhas / 20 KB).
 5. Se precisar **ver a tela** para descrever melhor o problema, o agente pode usar
    o Playwright (com sua autorização).
 
+> Na máquina do suporte **não há código dos projetos**: o agente **não inspeciona
+> repositórios**. Por isso ele faz perguntas detalhadas e pede evidências (print,
+> mensagem de erro, URL, passos, dados de exemplo) para o card ficar completo.
+
 > Se a pasta `.opencode/secrets/` não existir (por exemplo, em um clone novo),
 > rode `Configurar-Jira.cmd` **antes** de abrir o projeto no Desktop — ele cria os
 > arquivos que o `opencode.json` lê.
