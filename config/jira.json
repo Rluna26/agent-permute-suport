@@ -1,0 +1,34 @@
+{
+  "connection": {
+    "url": "https://rodrigo-luna.atlassian.net"
+  },
+  "projects": {
+    "KAN": {
+      "nome": "Permute Web/Produto (front, functions, affiliate, config)",
+      "issueTypes": {
+        "defeito": "Bug",
+        "melhoria": "Task",
+        "novo": "Task"
+      },
+      "templateMinimo": ["Perfil", "Menu", "Erro", "Esperado"]
+    },
+    "PA": {
+      "nome": "Permute API",
+      "issueTypes": {
+        "defeito": "Bug",
+        "melhoria": "Task",
+        "novo": "Task"
+      },
+      "templateMinimo": ["Endpoint/Area", "Erro", "Esperado"]
+    }
+  },
+  "labelPrefix": "repo:",
+  "intake": {
+    "maxQuestionsPerBlock": 5,
+    "maxAnswerRetries": 3
+  },
+  "defaults": {
+    "status": "To Do",
+    "ambiente": "Nao informado"
+  }
+}
