@@ -203,6 +203,7 @@ commitar/entregar o token.
   uso normal é abrir a pasta no **OpenCode Desktop**.
 - `/novo-card [relato]` — inicia o fluxo guiado de abertura de card.
 - `/novo-card-dev [relato]` — fluxo guiado em modo dev (dry-run, não cria card).
+- `/documentar-base-conhecimento` — abre o ERP no navegador (`https://erp.permute.com.br`), aguarda o login do usuário e coleta os dados para criar um card `Task` (`KAN`, `repo:front`) de documentação na Base de Conhecimento.
 - `/configurar-jira` — confere/orienta a configuração do acesso ao Jira.
 
 ## Modo desenvolvimento (dev)
@@ -227,6 +228,7 @@ Para testar o fluxo **sem efeitos colaterais** no Jira (uso local/desenvolviment
 
 - `permute-suporte` — mapa dos apps/repos, banco de perguntas, templates KAN/PA e
   regras de labels.
+- `knowledge-base-ticket` — coleta no ERP (navegador/Playwright, login manual do usuário) e monta card de Jira para documentação de um tema da Base de Conhecimento.
 - `contexto-enxuto` — economia de tokens/contexto: buscar antes de ler, Jira
   enxuto, Context7 sob demanda, Playwright sob demanda.
 
