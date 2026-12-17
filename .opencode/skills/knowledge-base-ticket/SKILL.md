@@ -1,15 +1,15 @@
----
+﻿---
 name: knowledge-base-ticket
-description: Coleta os dados no ERP (via navegador Playwright, com login manual do usuário) e monta um card de Jira com todas as informações e instruções necessárias para o time criar/atualizar um tema da Base de Conhecimento do permute.front. Use quando o usuário quiser documentar um fluxo do ERP para a Base de Conhecimento. Não altera código nem cria o tema diretamente; apenas coleta, organiza e cria o card no Jira após confirmação.
+description: Coleta os dados no ERP (via navegador Playwright, com login manual do usuário) e cria um card no Jira com as informações e instruções necessárias para o time criar/atualizar um tema da Base de Conhecimento do permute.front. Use quando o usuário quiser documentar um fluxo do ERP para a Base de Conhecimento. Não altera código, não cria o tema diretamente e não gerencia cards existentes; apenas coleta, organiza e cria o card no Jira após confirmação, com prints mascarados, específicos (sem menu do ERP) e leves.
 ---
 
 # Base de Conhecimento — coleta de dados para card no Jira
 
-Esta skill complementa `AGENTS.md` e a skill `permute-suporte`. O agente de
-suporte **não tem acesso ao código** dos repositórios: ele observa o ERP pelo
-navegador, entrevista o usuário e abre o card no Jira com todas as instruções
-para o time/agente de desenvolvimento criar ou atualizar o tema da Base de
-Conhecimento no `permute.front`.
+Esta skill complementa `AGENTS.md`, a skill `permute-suporte` e a skill
+`print-seguro`. O agente de suporte **não tem acesso ao código** dos
+repositórios: ele observa o ERP pelo navegador, entrevista o usuário e **cria um
+card novo no Jira** com as instruções para o time/agente de desenvolvimento
+criar ou atualizar o tema da Base de Conhecimento no `permute.front`.
 
 ## Regras obrigatórias
 
@@ -25,9 +25,24 @@ Conhecimento no `permute.front`.
   leitura e dados de teste.
 - **Nunca** criar o card no Jira sem mostrar o rascunho e receber confirmação
   explícita do usuário.
+- **Não trate cards existentes:** não atualize, comente, transicione nem
+  substitua anexos de cards já existentes. Apenas pesquise duplicidade (leitura)
+  e crie um card novo após confirmação.
 - **Não perguntar quais dados mascarar:** os dados sensíveis conhecidos devem
-  ser sempre mascarados/protegidos: nomes de pessoas/afiliados/compradores/vendedores,
-  saldo/valores financeiros, CPF/CNPJ, e-mail, telefone, tokens e senhas.
+  ser sempre ocultados/mascarados antes de salvar, anexar ou compartilhar:
+  nomes de pessoas/afiliados/compradores/vendedores, saldo/valores financeiros,
+  CPF/CNPJ, e-mail, telefone, tokens e senhas. Nunca incluir senhas, tokens,
+  segredos, `appsettings*`, `.env` ou chaves.
+- **Mascarar antes de capturar:** oculte os dados sensíveis no próprio navegador
+  (CSS/overlay/blur/substituição visual via `playwright_browser_evaluate`) antes
+  do print, preservando rótulos/cabeçalhos. Se o dado continuar legível, refaça.
+- **Prints sem menu do ERP:** o print deve conter **apenas o campo ou a área
+  específica** do passo (o mais específico possível), nunca o menu lateral,
+  topo, breadcrumb, cabeçalho/rodapé ou a página inteira.
+- **Reduzir o tamanho ao máximo:** capturar por elemento (`target`), escala CSS,
+  formato leve (`webp`/`jpeg`); se disponível, usar skill de edição/compressão
+  de imagens (`image-editing`, `compress-images`) para cortar, converter e
+  otimizar sem perder legibilidade.
 
 ## Fluxo da skill
 
@@ -61,7 +76,18 @@ vez, sem repetir o que já foi respondido):
 
 Se faltar alguma informação essencial, perguntar antes de agir.
 
-### 3. Navegar pelo ERP e coletar as informações
+### 3. Checar duplicidade no Jira (somente leitura)
+
+1. Pesquisar com `atlassian_jira_search` no `KAN` por cards relacionados ao
+   tema (palavras-chave do título/tela; priorizar
+   `labels = "base-de-conhecimento"`), com campos mínimos
+   (`summary,status,labels,issuetype`) e limite pequeno.
+2. Mostrar ao usuário os cards encontrados (chave, título, status). Se houver
+   card muito parecido, perguntar se ele quer mesmo prosseguir criando um novo
+   card; **não atualizar nem comentar o card existente**.
+3. Se não houver duplicidade relevante, seguir para a coleta.
+
+### 4. Navegar pelo ERP e coletar as informações
 
 1. Navegar pelo menu informado usando o MCP Playwright (somente leitura sempre
    que possível), lendo os nomes exatos de menus, botões, campos, abas, filtros
@@ -76,23 +102,31 @@ Se faltar alguma informação essencial, perguntar antes de agir.
    - o que acontece após cada ação;
    - resultado esperado;
    - dicas, alertas, restrições e erros comuns.
-4. Capturar prints das telas relevantes quando autorizado/solicitado
-   (`playwright_browser_take_screenshot`), mantendo arquivos em pasta temporária
-   local. Em prints, orientar/registrar a necessidade de mascarar os dados
-   sensíveis conhecidos (não perguntar quais são).
+4. **Capturar prints seguindo a skill `print-seguro`** (quando autorizado):
+   - localizar o elemento específico com `playwright_browser_snapshot`;
+   - ocultar dados sensíveis na tela via `playwright_browser_evaluate` antes
+     da captura;
+   - capturar **somente o campo/área específica** com
+     `playwright_browser_take_screenshot` usando `target` + `element` e
+     `scale: "css"`, em formato leve (`webp`/`jpeg`), **sem `fullPage`** e sem
+     incluir o menu do ERP;
+   - se o passo tiver áreas separadas, gerar vários prints pequenos;
+   - se disponível, usar skill de edição/compressão de imagens para cortar,
+     converter e reduzir o tamanho ao máximo mantendo a legibilidade;
+   - conferir visualmente cada print (sem dado sensível legível, sem menu, área
+     correta e leve) antes de anexar/salvar.
 5. Se for uma ação com efeito real, confirmar com o usuário antes de executar.
 
-### 4. Montar o card de Jira
+### 5. Montar o card de Jira
 
-O card é uma **Task** no projeto **KAN**, label **`repo:front`**, com o resumo:
+O card é uma **Task** no projeto **KAN**, labels **`repo:front`** e
+**`base-de-conhecimento`**, com o resumo:
 
 ```text
 [Base de Conhecimento] <título do tema>
 ```
 
-Antes de criar, verificar duplicados com `atlassian_jira_search` (KAN,
-`repo:front`, título/palavras-chave do tema). Mostrar o rascunho ao usuário e
-pedir **confirmação explícita** antes de usar
+Mostrar o rascunho ao usuário e pedir **confirmação explícita** antes de usar
 `atlassian_jira_create_issue`.
 
 Template de descrição do card (preencher com o que foi observado/informado;
@@ -137,8 +171,13 @@ o que não existir vira `Não informado`):
 - ...
 
 **Imagens / prints necessários:**
-1. <descrição da tela/trecho, em qual passo entra> — [ ] mascarar dados sensíveis
+1. <descrição apenas do campo/área específica, em qual passo entra; sem menu do ERP> — [ ] mascarar dados sensíveis e otimizar tamanho
 2. ...
+
+**Regras das imagens/prints:**
+- Capturar somente o campo/área específica (sem menu lateral, topo, breadcrumb ou página inteira).
+- Ocultar dados sensíveis (nomes/afiliados/compradores/vendedores, saldo/valores financeiros, CPF/CNPJ, e-mail, telefone, tokens e senhas) antes de salvar/anexar.
+- Reduzir o tamanho ao máximo (recorte justo, escala CSS, WebP/JPEG, compressão) mantendo a legibilidade.
 
 **Instruções para criação do tema no permute.front:**
 - Criar/atualizar o tema estático na Base de Conhecimento seguindo a skill
@@ -158,19 +197,19 @@ saldo/valores financeiros, CPF/CNPJ, e-mail, telefone, tokens e senhas.
 **Observações:** ... (opcional; premissas marcadas como "Premissa (a confirmar)")
 ```
 
-### 5. Após confirmar e criar
+### 6. Após confirmar e criar
 
 1. Criar o card com `atlassian_jira_create_issue`:
    - `project_key`: `KAN`
    - `issue_type`: `Task`
    - `summary`: `[Base de Conhecimento] <título>`
    - descrição conforme o template
-   - `additional_fields`: `{"labels": ["repo:front"]}`
-2. Se houver prints capturados e o usuário autorizar, anexar ao card criado
-   usando o fluxo de anexos do agente (`atlassian_jira_update_issue` com
-   `attachments`) — nunca anexar arquivos com segredos.
+   - `additional_fields`: `{"labels": ["repo:front", "base-de-conhecimento"]}`
+2. Se houver prints capturados, mascarados, específicos e o usuário autorizar,
+   anexar ao card criado seguindo o fluxo de anexos do agente — nunca anexar
+   arquivos com segredos, com dados sensíveis legíveis ou com o menu do ERP.
 3. Informar ao usuário, em linguagem simples, a chave do card criado e que ele
-   está em "To Do".
+   está em **To Do**. Não atualizar/comentar/transicionar outros cards.
 
 ## Checklist antes de criar o card
 
@@ -178,8 +217,9 @@ saldo/valores financeiros, CPF/CNPJ, e-mail, telefone, tokens e senhas.
 - [ ] Tela/menu, perfil, ação (novo/atualizar), passo a passo e resultado esperado coletados.
 - [ ] Dúvidas sobre campos/procedimentos resolvidas com o usuário.
 - [ ] Título, categoria e resumo definidos.
-- [ ] Imagens/prints necessários listados (e capturados/anexados quando aplicável).
+- [ ] Duplicidade pesquisada no Jira (somente leitura); nenhum card existente alterado.
+- [ ] Prints validados: dados sensíveis mascarados antes da captura, somente campo/área específica, sem menu do ERP, tamanho reduzido.
 - [ ] Texto do card técnico e baseado apenas no que foi observado/informado.
-- [ ] Duplicados pesquisados no Jira.
 - [ ] Rascunho mostrado e confirmação explícita recebida.
-- [ ] Projeto `KAN`, tipo `Task` e label `repo:front`.
+- [ ] Projeto `KAN`, tipo `Task` e labels `repo:front` + `base-de-conhecimento`.
+- [ ] Chave do card informada ao usuário (status `To Do`).

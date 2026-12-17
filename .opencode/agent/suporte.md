@@ -9,6 +9,7 @@ permission:
   bash:
     "powershell*config-jira.ps1*": allow
     "pwsh*config-jira.ps1*": allow
+    "uv run *image_edit.py*": allow
     "*": deny
 ---
 
